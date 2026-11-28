@@ -29,6 +29,8 @@ so the dashboard runs without downloading the raw dataset, a map token or any se
 | Is the gap closing? | Region detail: z-score trajectory over time plus all ten indicators | Year slider, Play, survey-year ticks |
 
 Filters appear as removable chips; "Behind on {metric}" keeps only regions below the baseline.
+The header button switches between dark and light themes (remembered per browser; the first visit
+follows the OS setting). Each theme has its own diverging scale, and the legend always matches it.
 
 **Z-score.** For each country, year and indicator: z = (region value − mean of the country's
 regions) / population SD of those regions. The baseline is the unweighted regional mean.
@@ -54,9 +56,13 @@ Burundi's four regions have no boundaries in the source GeoPackage and are omitt
 
 ## Evaluation
 
-See [`evaluation/README.md`](evaluation/README.md): a task-based user study kit (protocol, tasks,
-SUS, answer key generated from the data, empty result templates and an analysis script) and a
-reproducible interaction-latency benchmark (`npm run measure`).
+See [`evaluation/README.md`](evaluation/README.md):
+
+- a reproducible interaction-latency benchmark (`npm run measure`);
+- `evaluation/case_studies.py`, which regenerates every value quoted in the two case studies
+  (`uv run python evaluation/case_studies.py`, output in `evaluation/results/case_studies.md`);
+- a task-based user study kit (protocol, tasks, SUS, answer key generated from the data, result
+  templates and an analysis script), prepared for future work and not run in this phase.
 
 ## Project structure
 
